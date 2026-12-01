@@ -1285,10 +1285,10 @@ namespace VAdvantage.Model
         @param POReference Transaction Reference Number (Sales Order, Purchase Order) of your Business Partner */
         public void SetPOReference(String POReference)
         {
-            if (POReference != null && POReference.Length > 20)
+            if (POReference != null && POReference.Length > 50)
             {
-                log.Warning("Length > 20 - truncated");
-                POReference = POReference.Substring(0, 20);
+                log.Warning("Length > 50 - truncated");
+                POReference = POReference.Substring(0, 50);
             }
             Set_Value("POReference", POReference);
         }

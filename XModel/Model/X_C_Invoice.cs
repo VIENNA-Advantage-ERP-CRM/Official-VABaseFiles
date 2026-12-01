@@ -1078,13 +1078,15 @@ namespace VAdvantage.Model
         public static String PAYMENTRULE_WireTransfer = "W";
 
         public static String PAYMENTRULE_ThirdPartyPayment = "O"; // Third Party Payment = O
+        /** Bank Transfer = E */
+        public static String PAYMENTRULE_BankTransfer = "E";
 
         /** Is test a valid value.
         @param test testvalue
         @returns true if valid **/
         public bool IsPaymentRuleValid(String test)
         {
-            return test.Equals("B") || test.Equals("D") || test.Equals("K") || test.Equals("L") || test.Equals("P") || test.Equals("S") || test.Equals("T") || test.Equals("C")
+            return test.Equals("B") || test.Equals("D") || test.Equals("E") || test.Equals("K") || test.Equals("L") || test.Equals("P") || test.Equals("S") || test.Equals("T") || test.Equals("C")
                 || test.Equals("W") || test.Equals("O");
         }
         /** Set Payment Method.
@@ -1093,7 +1095,7 @@ namespace VAdvantage.Model
         {
             if (PaymentRule == null) throw new ArgumentException("PaymentRule is mandatory");
             if (!IsPaymentRuleValid(PaymentRule))
-                throw new ArgumentException("PaymentRule Invalid value - " + PaymentRule + " - Reference_ID=195 - B - D - K - L - P - S - T - W -O");
+                throw new ArgumentException("PaymentRule Invalid value - " + PaymentRule + " - Reference_ID=195 - B - C - D - E - K - L - O - P - S - T - W");
             if (PaymentRule.Length > 1)
             {
                 log.Warning("Length > 1 - truncated");
