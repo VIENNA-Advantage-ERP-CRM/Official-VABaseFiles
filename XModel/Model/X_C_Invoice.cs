@@ -1325,7 +1325,8 @@ namespace VAdvantage.Model
         public static int PAYMENTMETHOD_AD_Reference_ID = 195;/** Cash = B */
         public static String PAYMENTMETHOD_Cash = "B";/** Cash+Card = C */
         public static String PAYMENTMETHOD_CashPlusCard = "C";/** Direct Debit = D */
-        public static String PAYMENTMETHOD_DirectDebit = "D";/** Credit Card = K */
+        public static String PAYMENTMETHOD_DirectDebit = "D";/** Bank Transfer = E */
+        public static String PAYMENTMETHOD_BankTransfer = "E";/** Credit Card = K */
         public static String PAYMENTMETHOD_CreditCard = "K";/** Letter of Credit = L */
         public static String PAYMENTMETHOD_LetterOfCredit = "L";/** On Credit = P */
         public static String PAYMENTMETHOD_OnCredit = "P";/** Check = S */
@@ -1337,7 +1338,7 @@ namespace VAdvantage.Model
         @returns true if valid **/
         public bool IsPaymentMethodValid(String test)
         {
-            return test == null || test.Equals("B") || test.Equals("C") || test.Equals("D") || test.Equals("K") || test.Equals("L") || test.Equals("P") || test.Equals("S") || test.Equals("T")
+            return test == null || test.Equals("B") || test.Equals("C") || test.Equals("D") || test.Equals("E") || test.Equals("K") || test.Equals("L") || test.Equals("P") || test.Equals("S") || test.Equals("T")
                 || test.Equals("W") || test.Equals("O");
         }
         /** Set Payment Method.
@@ -1345,7 +1346,7 @@ namespace VAdvantage.Model
         public void SetPaymentMethod(String PaymentMethod)
         {
             if (!IsPaymentMethodValid(PaymentMethod))
-                throw new ArgumentException("PaymentMethod Invalid value - " + PaymentMethod + " - Reference_ID=195 - B - C - D - K - L - P - S - T - W -O"); if (PaymentMethod != null && PaymentMethod.Length > 1) { log.Warning("Length > 1 - truncated"); PaymentMethod = PaymentMethod.Substring(0, 1); }
+                throw new ArgumentException("PaymentMethod Invalid value - " + PaymentMethod + " - Reference_ID=195 - B - C - D - E - K - L - P - S - T - W -O"); if (PaymentMethod != null && PaymentMethod.Length > 1) { log.Warning("Length > 1 - truncated"); PaymentMethod = PaymentMethod.Substring(0, 1); }
             Set_Value("PaymentMethod", PaymentMethod);
         }
         /** Get Payment Method.
